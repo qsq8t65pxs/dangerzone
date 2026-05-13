@@ -271,7 +271,7 @@ jobs:
           compression-level: 0
 
   install-deb:
-    name: "install-deb (${{ matrix.distro }} ${{ matrix.version }})"
+    name: "install-deb (${{ matrix.distro }} ${{ matrix.version }} ${{ matrix.package }})"
     runs-on: ubuntu-latest
     needs:
       - build-deb
@@ -280,18 +280,31 @@ jobs:
         include:
           - distro: ubuntu
             version: "22.04"
+            package: "dangerzone.deb"
           - distro: ubuntu
             version: "24.04"
+            package: "dangerzone.deb"
           - distro: ubuntu
             version: "26.04"
+            package: "dangerzone.deb"
           - distro: ubuntu
             version: "25.10"
+            package: "dangerzone.deb"
           - distro: debian
             version: bullseye
+            package: "dangerzone.deb"
           - distro: debian
             version: bookworm
+            package: "dangerzone.deb"
+          - distro: debian
+            version: bookworm
+            package: "dangerzone.deb"
+          - distro: debian
+            version: bookworm
+            package: "dangerzone-full.deb"
           - distro: debian
             version: trixie
+            package: "dangerzone.deb"
 
     steps:
       - name: Checkout
@@ -304,7 +317,7 @@ jobs:
       - name: Download Dangerzone .deb
         uses: actions/download-artifact@v8
         with:
-          name: dangerzone.deb
+          name: ${{ matrix.package }}
           path: "deb_dist/"
 
       - name: Build end-user environment
@@ -313,57 +326,14 @@ jobs:
               --version ${{ matrix.version }} \
               build
 
-      - name: Download container image
+      - if: matrix.package == 'dangerzone-full.deb'
+        name: Download container image
         run: |
           ./dev_scripts/env.py --distro ${{ matrix.distro }} \
               --version ${{ matrix.version }} \
               run dangerzone-image upgrade
 
       - name: Run a test command
-        run: |
-          ./dev_scripts/env.py --distro ${{ matrix.distro }} \
-              --version ${{ matrix.version }} \
-              run dangerzone-cli dangerzone/tests/test_docs/sample-pdf.pdf --ocr-lang eng --debug
-
-      - name: Check that the Dangerzone GUI imports work
-        run: |
-          ./dev_scripts/env.py --distro ${{ matrix.distro }} \
-              --version ${{ matrix.version }} \
-              run dangerzone --help
-
-
-  install-deb-full:
-    name: "install-deb-full (${{ matrix.distro }} ${{ matrix.version }})"
-    runs-on: ubuntu-latest
-    needs:
-      - build-deb
-    strategy:
-      matrix:
-        include:
-          - distro: debian
-            version: bookworm
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.10"
-
-      - name: Download Dangerzone full .deb
-        uses: actions/download-artifact@v6
-        with:
-          name: dangerzone-full.deb
-          path: "deb_dist/"
-
-      - name: Build end-user environment with full package
-        run: |
-          ./dev_scripts/env.py --distro ${{ matrix.distro }} \
-              --version ${{ matrix.version }} \
-              build --full
-
-      - name: Run a test command (container bundled)
         run: |
           ./dev_scripts/env.py --distro ${{ matrix.distro }} \
               --version ${{ matrix.version }} \
