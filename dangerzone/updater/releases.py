@@ -157,16 +157,17 @@ def should_check_for_updates(settings: Settings) -> bool:
     if settings.get("updater_last_check") is None:
         log.debug("Dangerzone is running for the first time, updates are stalled")
         settings.set("updater_last_check", 0, autosave=True)
-        # If no container is bundled and none is installed, we must prompt the user
+        # If no container is bundled and none is installed, prompt the user
         # to enable updates immediately, otherwise Dangerzone won't work.
         if not is_container_tar_bundled() and not is_container_image_installed():
             log.debug("No container available, prompting user to enable updates")
             raise errors.NeedUserInputNoContainer()
         return False
 
-    if check is None:
-        log.debug("User has not been asked yet for update checks")
-        # If no container is available, prompt urgently
+    if check is False or check is None:
+        if check is None:
+            log.debug("User has not been asked yet for update checks")
+
         if not is_container_tar_bundled() and not is_container_image_installed():
             log.debug("No container available, prompting user to enable updates")
             raise errors.NeedUserInputNoContainer()
