@@ -38,15 +38,14 @@ MSG_CONFIRM_DOWNLOAD_CONTAINER = """\
     <b>Download conversion sandbox?</b>
 </p>
 
-<p>Welcome to Dangerzone, in order to convert documents, it needs to download a sandbox from the internet.</p>
+<p>Welcome to Dangerzone! In order to convert documents, it needs to download a sandbox from the internet.</p>
 
 <p>If you enable this option, Dangerzone will download the sandbox now and
 periodically check for updates.</p>
-<p>This is <b>required</b> for this version of Dangerzone to work.</p>
-
-<p>If you need to run Dangerzone in an air-gapped environment, you can use the dangerzone-full variant (on Linux). See <a href="https://github.com/freedomofpress/dangerzone/blob/main/INSTALL.md#linux">our documentation</a>.</p>
+<p>This is <b>required</b> for this version of Dangerzone to work</p>
+<o>If you prefer, you can <a href="https://github.com/freedomofpress/dangerzone/blob/main/INSTALL.md#linux">install the dangerzone-full variant</a> (Linux only), which comes with a bundled sandbox.</p>
 """
-OK_TEXT_DOWNLOAD = "Yes, download sandbox"
+OK_TEXT_DOWNLOAD = "Yes, download sandbox and enable updates"
 CANCEL_TEXT_DOWNLOAD = "Quit Dangerzone"
 
 
