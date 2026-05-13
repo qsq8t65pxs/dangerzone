@@ -44,7 +44,7 @@ MSG_CONFIRM_DOWNLOAD_CONTAINER = """\
 periodically check for updates.</p>
 <p>This is <b>required</b> for this version of Dangerzone to work.</p>
 
-<p>If you need to run Dangerzone in an air-gapped environment, see <a href="https://github.com/freedomofpress/dangerzone/blob/main/docs/developer/independent-container-updates.md#installing-image-updates-to-air-gapped-environments">our documentation</a>.</p>
+<p>If you need to run Dangerzone in an air-gapped environment, you can use the dangerzone-full variant (on Linux). See <a href="https://github.com/freedomofpress/dangerzone/blob/main/INSTALL.md#linux">our documentation</a>.</p>
 """
 OK_TEXT_DOWNLOAD = "Yes, download sandbox"
 CANCEL_TEXT_DOWNLOAD = "Quit Dangerzone"
